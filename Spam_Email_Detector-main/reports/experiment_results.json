@@ -1,0 +1,103 @@
+{
+  "dataset_summary": {
+    "rows_loaded": 5574,
+    "empty_rows_removed": 0,
+    "duplicate_rows_removed": 415,
+    "rows_retained": 5159,
+    "class_counts": {
+      "ham": 4517,
+      "spam": 642
+    },
+    "sources": {
+      "uci_sms_spam_collection.zip::SMSSpamCollection": {
+        "ham": 4517,
+        "spam": 642,
+        "rows": 5159
+      }
+    }
+  },
+  "experiment": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "stratified": true,
+    "cross_validation_folds": 5,
+    "selection_metric": "mean cross-validated spam F1 on training split",
+    "positive_label": "spam (1)",
+    "confusion_matrix_label_order": [
+      "ham (0)",
+      "spam (1)"
+    ],
+    "train_class_counts": {
+      "ham": 3613,
+      "spam": 514
+    },
+    "test_class_counts": {
+      "ham": 904,
+      "spam": 128
+    }
+  },
+  "selected_model": "Linear SVM",
+  "scikit_learn_version": "1.9.1",
+  "results": [
+    {
+      "model": "Multinomial Naive Bayes",
+      "cv_f1_mean": 0.8121637407025964,
+      "cv_f1_std": 0.02905881103616278,
+      "cv_spam_recall_mean": 0.6847515705311251,
+      "accuracy": 0.9631782945736435,
+      "spam_precision": 1.0,
+      "spam_recall": 0.703125,
+      "spam_f1": 0.8256880733944955,
+      "confusion_matrix": [
+        [
+          904,
+          0
+        ],
+        [
+          38,
+          90
+        ]
+      ]
+    },
+    {
+      "model": "Logistic Regression (existing approach)",
+      "cv_f1_mean": 0.7667029035639799,
+      "cv_f1_std": 0.035137136534497126,
+      "cv_spam_recall_mean": 0.6302684180468304,
+      "accuracy": 0.9583333333333334,
+      "spam_precision": 0.9885057471264368,
+      "spam_recall": 0.671875,
+      "spam_f1": 0.8,
+      "confusion_matrix": [
+        [
+          903,
+          1
+        ],
+        [
+          42,
+          86
+        ]
+      ]
+    },
+    {
+      "model": "Linear SVM",
+      "cv_f1_mean": 0.9146266765815639,
+      "cv_f1_std": 0.016053714631533433,
+      "cv_spam_recall_mean": 0.865714829621169,
+      "accuracy": 0.9844961240310077,
+      "spam_precision": 0.9827586206896551,
+      "spam_recall": 0.890625,
+      "spam_f1": 0.9344262295081968,
+      "confusion_matrix": [
+        [
+          902,
+          2
+        ],
+        [
+          14,
+          114
+        ]
+      ]
+    }
+  ]
+}
