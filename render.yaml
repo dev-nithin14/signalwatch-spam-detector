@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: signalwatch-spam-detector
+    runtime: python
+    plan: free
+    rootDir: Spam_Email_Detector-main
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python -m streamlit run app.py --server.address 0.0.0.0 --server.port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.6

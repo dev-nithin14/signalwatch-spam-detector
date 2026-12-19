@@ -134,6 +134,19 @@ script and generated report. Run the tests with:
 python -m unittest discover -s tests
 ```
 
+## Deploy on Render
+
+The repository root includes a Render Blueprint in `render.yaml`. In Render,
+create a new Blueprint from this GitHub repository and apply the
+`signalwatch-spam-detector` web service. The Blueprint installs the pinned
+requirements from `Spam_Email_Detector-main` and starts Streamlit on Render's
+assigned port. The free instance may sleep when idle, so its first request
+after inactivity can take longer.
+
+When hosted, message text is sent to the SignalWatch service on Render for
+inference. The app does not call a separate analysis API, and history remains
+in session memory rather than persistent storage.
+
 ## Limitations
 
 The included source is a historical SMS dataset, is class-imbalanced, and does
