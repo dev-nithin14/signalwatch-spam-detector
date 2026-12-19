@@ -13,6 +13,20 @@ The app loaded separate legacy `model.pkl` and `vectorizer.pkl` files. Those
 artifacts are retained, but the updated app uses the newly trained
 `chosen_pipeline.joblib` so the classifier and vectorizer cannot get out of sync.
 
+The app also provides detection workspaces for SMS/messaging, email/phishing,
+banking/payments, shopping/delivery, and social/job scams. Each workspace shows
+the sector-specific indicators matched in a message and a transparent rule
+score; batch scans include both that score and the SMS model's output. The
+classifier itself is still trained only on the UCI SMS corpus—the additional
+sector workspaces are rule-based indicators, not independently trained or
+validated sector models. Scores are not probabilities or guarantees.
+
+The interface includes a single-message scanner, CSV/pasted batch triage,
+session-only history (up to 20 checks), model details, and local report exports.
+Its activity dashboard and history are scoped to the current browser session;
+message text is not sent to an external analysis service. The per-message
+margin index is uncalibrated and should not be read as a probability.
+
 ## Dataset sources and usage
 
 ### Used in this experiment: UCI SMS Spam Collection
@@ -106,7 +120,8 @@ If PowerShell blocks activation, run commands with the environment interpreter
 directly, for example `.\.venv\Scripts\python.exe train_models.py` and
 `.\.venv\Scripts\python.exe -m streamlit run app.py`.
 
-`requirements.txt` pins the versions used to generate the model artifact.
+`requirements.txt` pins the versions used to generate the model artifact and
+the UI's Plotly/report export dependencies.
 Retrain after changing scikit-learn versions or adding training data; do not
 load the legacy pickle files with a different scikit-learn version.
 
